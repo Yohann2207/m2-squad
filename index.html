@@ -146,6 +146,20 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:s
   .grid{grid-template-columns:1fr}
   nav a[href="#about"]{display:none}
 }
+/* GOAT */
+.card.goat{box-shadow:0 0 0 3px #e8b500,0 8px 24px rgba(232,181,0,.35)}
+.card.goat .info{border-top-color:#e8b500;background:linear-gradient(135deg,#3a2c00,#1b1c1f 70%);color:#fff}
+.card.goat .role{color:#f5d76e}
+.card.goat .over{background:linear-gradient(to top,rgba(232,181,0,.95),rgba(232,181,0,.25) 55%,transparent);color:#141414}
+.goatbadge{position:absolute;top:10px;right:10px;z-index:2;background:#e8b500;color:#141414;font:800 15px/1 "Barlow Condensed";padding:6px 9px;border-radius:4px;transform:rotate(4deg);box-shadow:0 3px 10px rgba(0,0,0,.4);animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{50%{transform:rotate(-4deg) scale(1.08)}}
+.pro-hero.goat .num{color:#e8b500}
+.pro-hero.goat .photo{border-color:#e8b500;box-shadow:0 0 40px rgba(232,181,0,.45)}
+.goatline{display:inline-block;margin-top:14px;background:#e8b500;color:#141414;font:800 22px/1 "Barlow Condensed";padding:8px 14px;border-radius:4px;text-transform:uppercase}
+.goatrain{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.goatrain span{position:absolute;top:-60px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.goatbadge{animation:none}.goatrain{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -163,7 +177,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:s
   <span>English class project — squad page</span>
 </div></footer>
 
-<script src="js/data.js?v=5"></script>
+<script src="js/data.js?v=6"></script>
 <script>
 {
 const app = document.getElementById("app");
@@ -189,8 +203,8 @@ function dobText(dob) {
 }
 
 function card(p) {
-  return `<a class="card" href="#player-${pad(p.number)}" aria-label="View profile of ${esc(nameOf(p))}">
-    <div class="ph"><span class="num">${p.number}</span>
+  return `<a class="card${p.goat ? " goat" : ""}" href="#player-${pad(p.number)}" aria-label="View profile of ${esc(nameOf(p))}">
+    <div class="ph"><span class="num">${p.number}</span>${p.goat ? '<span class="goatbadge">🐐 THE GOAT</span>' : ""}
       <img src="${esc(p.photo)}" alt="${esc(nameOf(p))}" loading="lazy">
       <div class="over">View profile →</div></div>
     <div class="info"><h3>${esc(nameOf(p))}</h3><div class="role">${esc(p.role || "M2 Computer Science")}</div></div>
@@ -240,13 +254,14 @@ function profile(p) {
   const a = age(p.dob), f = flag(p.country);
   const essay = (p.profile || "").split(/\n\s*\n/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
   app.innerHTML = `
-  <section class="pro-hero"><div class="bg">${p.number}</div><div class="wrap">
+  <section class="pro-hero${p.goat ? " goat" : ""}"><div class="bg">${p.number}</div><div class="wrap">
     <div class="photo"><img src="${esc(p.photo)}" alt="${esc(nameOf(p))}"></div>
     <div class="txt">
       <div class="backrow"><a class="btn" href="#">← Back to squad</a></div>
       <div class="num">${p.number}</div>
       <h1>${esc(nameOf(p))}</h1>
       <div class="role">${esc(p.role || "M2 Computer Science")}</div>
+      ${p.goat ? '<div class="goatline">🐐 The GOAT · Greatest Of All Time</div>' : ""}
     </div>
   </div></section>
   <section class="pro-body"><div class="wrap">
@@ -272,6 +287,17 @@ function profile(p) {
   </div></section>`;
   document.title = `${nameOf(p)} · M2 Info squad`;
   window.scrollTo(0, 0);
+  if (p.goat) goatRain();
+}
+
+function goatRain() {
+  document.querySelector(".goatrain")?.remove();
+  const box = document.createElement("div");
+  box.className = "goatrain";
+  box.innerHTML = Array.from({ length: 36 }, () =>
+    `<span style="left:${Math.random() * 100}%;font-size:${24 + Math.random() * 30}px;animation-duration:${2.5 + Math.random() * 2.5}s;animation-delay:${Math.random() * 1.5}s">🐐</span>`).join("");
+  document.body.append(box);
+  setTimeout(() => box.remove(), 6500);
 }
 
 function route() {

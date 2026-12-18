@@ -4,7 +4,7 @@
 // Available fields:
 //   role, dob ("YYYY-MM-DD", the age is computed), birthplace, nationality,
 //   country (ISO 2-letter code: FR, IT, MA... -> flag), strengths, weaknesses,
-//   achievement, future, funfact,
+//   achievement, future, funfact, goat (true -> golden "GOAT" card),
 //   profile (written evaluation, 250+ words, paragraphs separated by a blank line)
 const PLAYERS = [
   { photo: "10", name: "Sourou Ahissou", role: "DFS" },
@@ -14,7 +14,7 @@ const PLAYERS = [
   { photo: "14", name: "Robin Boissay", role: "DFS" },
   { photo: "15", name: "Hugo Brochard", role: "DFS" },
   { photo: "16", name: "Arlette Chene", role: "Data Engineer" },
-  { photo: "17", name: "Louis Clement", role: "Data Engineer" },
+  { photo: "17", name: "Louis Clement", role: "Data Engineer", goat: true },
   { photo: "18", name: "Simon Cossais", role: "DFS" },
   { photo: "19", name: "Yohann Fabbri", role: "Data Engineer" },
   { photo: "20", name: "Eva Figueiredo", role: "Data Engineer" },
