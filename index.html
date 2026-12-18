@@ -163,7 +163,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:s
   <span>English class project — squad page</span>
 </div></footer>
 
-<script src="js/data.js"></script>
+<script src="js/data.js?v=5"></script>
 <script>
 {
 const app = document.getElementById("app");
@@ -221,8 +221,9 @@ function home(scrollTo) {
   const draw = () => {
     const s = q.value.trim().toLowerCase();
     const list = SQUAD.filter(p => !s || nameOf(p).toLowerCase().includes(s) || String(p.number) === s || (p.role || "").toLowerCase().includes(s));
-    grid.innerHTML = GROUPS.map(([role, title]) => {
-      const g = list.filter(p => p.role === role);
+    const known = GROUPS.map(g => g[0]);
+    grid.innerHTML = [...GROUPS, [null, "Players"]].map(([role, title]) => {
+      const g = list.filter(p => role ? p.role === role : !known.includes(p.role));
       return g.length ? `<h3 class="group">${title} <span>${g.length}</span></h3><div class="grid">${g.map(card).join("")}</div>` : "";
     }).join("");
     none.hidden = list.length > 0;
