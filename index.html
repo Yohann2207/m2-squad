@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2 Info squad</title>
+<meta name="claude:search" content="A football-club style squad page for a Master's computer science class. Each classmate appears as a player card with a photo and shirt number; clicking a card opens a player profile with birth details, nationality flag, coding strengths and weaknesses, achievements and a fun fact. Looks like a professional club's first-team roster page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f2ef,#111214);
+  --card:light-dark(#fff,#1b1c1f);
+  --ink:light-dark(#141414,#f1efec);
+  --mute:light-dark(#5d5a56,#a6a29c);
+  --line:light-dark(#dedad4,#2c2d31);
+  --red:#c8102e;--red2:#9e0b23;--dark:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3,.num,.btn,nav{font-family:"Barlow Condensed",Impact,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* top bar */
+header.top{background:var(--dark);color:#fff;position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.crest{width:38px;height:38px;border-radius:50%;background:var(--red);display:grid;place-items:center;font:800 15px/1 "Barlow Condensed";border:2px solid #fff;flex:none}
+.brand{font:800 22px/1 "Barlow Condensed";text-decoration:none;letter-spacing:.01em}
+nav{margin-left:auto;display:flex;gap:22px;font-size:18px;font-weight:600}
+nav a{text-decoration:none;opacity:.8}nav a:hover,nav a[aria-current]{opacity:1;box-shadow:0 2px 0 var(--red)}
+
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{padding-top:56px;padding-bottom:56px;position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:.95;margin:0;font-weight:800;font-style:italic;text-transform:uppercase}
+.hero p{font-size:18px;max-width:56ch;margin:16px 0 0;opacity:.92}
+.hero .stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}
+.hero .stats b{display:block;font:800 44px/1 "Barlow Condensed"}
+.hero .stats span{font-size:14px;opacity:.85}
+.stripes{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.06) 60px 120px)}
+.hero .big{position:absolute;right:-20px;bottom:-60px;font:800 italic 320px/1 "Barlow Condensed";color:rgba(0,0,0,.14);pointer-events:none}
+
+/* squad grid */
+section.squad{padding:48px 0 72px}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:6px solid var(--ink);padding-top:14px;margin-bottom:28px}
+.head h2{font-size:44px;line-height:1.05;margin:0;text-transform:uppercase}
+.search{font:16px Barlow;padding:10px 14px;border:2px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);width:min(280px,100%);min-height:44px}
+.search:focus{outline:3px solid var(--red);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:22px}
+.card{display:block;text-decoration:none;background:var(--card);border-radius:6px;overflow:hidden;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:transform .25s,box-shadow .25s;outline:none}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,#2a2a2a,#0c0c0c);position:relative}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;transition:transform .35s,filter .35s}
+.card .num{position:absolute;top:8px;left:12px;font-size:54px;font-weight:800;line-height:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5);z-index:2}
+.card .over{position:absolute;inset:0;background:linear-gradient(to top,rgba(200,16,46,.95),rgba(200,16,46,.25) 55%,transparent);display:flex;align-items:end;justify-content:center;padding:16px;color:#fff;font:700 20px "Barlow Condensed";text-transform:uppercase;opacity:0;transition:opacity .3s;z-index:1}
+.card .info{padding:12px 14px 16px;border-top:4px solid var(--red)}
+.card h3{margin:0;font-size:24px;line-height:1.05;text-transform:uppercase}
+.card .role{color:var(--mute);font-size:14px;margin-top:2px}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.card:hover img,.card:focus-visible img{transform:scale(1.08)}
+.card:hover .over,.card:focus-visible .over{opacity:1}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.empty{color:var(--mute);padding:20px 0}
+
+/* profile */
+.pro-hero{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.pro-hero .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:end;padding-top:40px}
+.pro-hero .photo{border-radius:6px 6px 0 0;overflow:hidden;aspect-ratio:4/5;background:#222;border:4px solid #fff;border-bottom:0}
+.pro-hero .photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.pro-hero .txt{padding-bottom:40px;position:relative;z-index:1}
+.pro-hero .num{font-size:120px;line-height:.85;font-weight:800;color:var(--red);font-style:italic}
+.pro-hero h1{font-size:clamp(40px,6vw,72px);line-height:1;margin:8px 0 6px;text-transform:uppercase}
+.pro-hero .role{font-size:20px;opacity:.8}
+.pro-hero .bg{position:absolute;right:-30px;top:-40px;font:800 italic 380px/1 "Barlow Condensed";color:rgba(255,255,255,.04);pointer-events:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:4px;background:var(--red);color:#fff;text-decoration:none;font-size:18px;font-weight:600;text-transform:uppercase;border:0;cursor:pointer}
+.btn:hover{background:var(--red2)}.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--red);background:transparent}
+.backrow{margin-bottom:20px}
+.pro-body{padding:44px 0 64px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.fact{background:var(--card);padding:16px 18px}
+.fact dt{font-size:13px;color:var(--mute);font-weight:600}
+.fact dd{margin:4px 0 0;font:700 24px/1.15 "Barlow Condensed"}
+.flag{font-size:26px;vertical-align:-3px;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;margin-top:28px}
+.box{background:var(--card);border-radius:6px;padding:20px 22px;border-left:6px solid var(--red)}
+.box h2{margin:0 0 6px;font-size:26px;text-transform:uppercase;line-height:1.1}
+.box p{margin:0}
+.box.weak{border-left-color:var(--ink)}
+.todo{color:var(--mute);font-style:italic}
+.essay{margin-top:36px;background:var(--card);border-radius:6px;padding:28px clamp(20px,4vw,44px)}
+.essay h2{margin:0 0 12px;font-size:34px;text-transform:uppercase;border-bottom:4px solid var(--red);display:inline-block}
+.essay p{max-width:70ch}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px}
+
+footer{background:var(--dark);color:#bbb;font-size:14px}
+footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:700px){
+  nav{display:none}
+  .pro-hero .wrap{grid-template-columns:1fr;gap:0;padding-top:24px}
+  .pro-hero .photo{max-width:260px;order:2;margin-top:16px}
+  .pro-hero .txt{padding-bottom:0}
+  .pro-hero .num{font-size:80px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .card .num{font-size:40px}.card h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="crest">M2</div>
+  <a class="brand" href="#">M2 INFO FC</a>
+  <nav><a href="#" id="nav-squad">Squad</a><a href="#about">About</a></nav>
+</div></header>
+
+<main id="app"><p class="wrap" style="padding:40px 20px">Loading the squad…</p></main>
+
+<footer><div class="wrap">
+  <span>M2 Informatique · Università di Corsica Pasquale Paoli · 2026–2027</span>
+  <span>English class project — squad page</span>
+</div></footer>
+
+<script src="js/data.js"></script>
+<script>
+{
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const nameOf = p => p.name || `Player ${pad(p.number)}`;
+const val = v => v ? esc(v) : '<span class="todo">To be completed</span>';
+const flag = cc => /^[A-Za-z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0))) : "";
+
+function age(dob) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob || "");
+  if (!m) return "";
+  const d = new Date(+m[1], m[2] - 1, +m[3]), t = new Date();
+  let a = t.getFullYear() - d.getFullYear();
+  if (t < new Date(t.getFullYear(), d.getMonth(), d.getDate())) a--;
+  return a;
+}
+function dobText(dob) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dob || "");
+  if (!m) return "";
+  return new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+}
+
+function card(p) {
+  return `<a class="card" href="#player-${pad(p.number)}" aria-label="View profile of ${esc(nameOf(p))}">
+    <div class="ph"><span class="num">${p.number}</span>
+      <img src="${esc(p.photo)}" alt="${esc(nameOf(p))}" loading="lazy">
+      <div class="over">View profile →</div></div>
+    <div class="info"><h3>${esc(nameOf(p))}</h3><div class="role">${esc(p.role || "M2 Computer Science")}</div></div>
+  </a>`;
+}
+
+function home(scrollTo) {
+  const n = SQUAD.length;
+  const flags = new Set(SQUAD.map(p => (p.country || "").toUpperCase()).filter(Boolean)).size;
+  app.innerHTML = `
+  <section class="hero"><div class="stripes"></div><div class="big">M2</div><div class="wrap">
+    <h1>M2 Info<br>First team</h1>
+    <p>Meet the squad of the Master's in Computer Science at the University of Corsica, season 2026–2027. Click on a player to open their profile.</p>
+    <div class="stats"><div><b>${n}</b><span>Players</span></div>
+      <div><b>${flags || "—"}</b><span>Nationalities</span></div>
+      <div><b>2026–27</b><span>Season</span></div></div>
+  </div></section>
+  <section class="squad"><div class="wrap">
+    <div class="head"><h2>The squad</h2>
+      <input class="search" id="q" type="search" placeholder="Search a player…" aria-label="Search a player"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="none" hidden>No player matches this search.</p>
+  </div></section>
+  <section id="about" class="squad" style="padding-top:0"><div class="wrap">
+    <div class="head"><h2>About</h2></div>
+    <p style="max-width:70ch;margin:0">This page presents every member of the M2 Informatique class like the roster of a football club. Each profile gives the player's details, coding strengths and weaknesses, biggest achievement in coding, future plans and a fun fact.</p>
+  </div></section>`;
+  const grid = document.getElementById("grid"), q = document.getElementById("q"), none = document.getElementById("none");
+  const draw = () => {
+    const s = q.value.trim().toLowerCase();
+    const list = SQUAD.filter(p => !s || nameOf(p).toLowerCase().includes(s) || String(p.number) === s || (p.role || "").toLowerCase().includes(s));
+    grid.innerHTML = list.map(card).join("");
+    none.hidden = list.length > 0;
+  };
+  q.addEventListener("input", draw);
+  draw();
+  document.title = "M2 Info squad";
+  if (scrollTo) document.getElementById(scrollTo)?.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+function profile(p) {
+  const i = SQUAD.indexOf(p), prev = SQUAD[(i - 1 + SQUAD.length) % SQUAD.length], next = SQUAD[(i + 1) % SQUAD.length];
+  const a = age(p.dob), f = flag(p.country);
+  const essay = (p.profile || "").split(/\n\s*\n/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join("");
+  app.innerHTML = `
+  <section class="pro-hero"><div class="bg">${p.number}</div><div class="wrap">
+    <div class="photo"><img src="${esc(p.photo)}" alt="${esc(nameOf(p))}"></div>
+    <div class="txt">
+      <div class="backrow"><a class="btn" href="#">← Back to squad</a></div>
+      <div class="num">${p.number}</div>
+      <h1>${esc(nameOf(p))}</h1>
+      <div class="role">${esc(p.role || "M2 Computer Science")}</div>
+    </div>
+  </div></section>
+  <section class="pro-body"><div class="wrap">
+    <dl class="facts" style="margin:0">
+      <div class="fact"><dt>Name</dt><dd>${val(p.name)}</dd></div>
+      <div class="fact"><dt>Age · Date of birth</dt><dd>${p.dob ? `${a} years · ${esc(dobText(p.dob))}` : val("")}</dd></div>
+      <div class="fact"><dt>Place of birth</dt><dd>${val(p.birthplace)}</dd></div>
+      <div class="fact"><dt>Nationality</dt><dd>${f ? `<span class="flag" aria-hidden="true">${f}</span>` : ""}${val(p.nationality)}</dd></div>
+    </dl>
+    <div class="cols">
+      <div class="box"><h2>Coding strengths</h2><p>${val(p.strengths)}</p></div>
+      <div class="box weak"><h2>Coding weaknesses</h2><p>${val(p.weaknesses)}</p></div>
+      <div class="box"><h2>Biggest achievement</h2><p>${val(p.achievement)}</p></div>
+      <div class="box weak"><h2>Future plans</h2><p>${val(p.future)}</p></div>
+      <div class="box"><h2>Fun fact</h2><p>${val(p.funfact)}</p></div>
+    </div>
+    ${essay ? `<article class="essay"><h2>Player profile</h2>${essay}</article>` : ""}
+    <div class="pager">
+      <a class="btn ghost" href="#player-${pad(prev.number)}">← ${esc(nameOf(prev))}</a>
+      <a class="btn" href="#">Back to squad</a>
+      <a class="btn ghost" href="#player-${pad(next.number)}">${esc(nameOf(next))} →</a>
+    </div>
+  </div></section>`;
+  document.title = `${nameOf(p)} · M2 Info squad`;
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const h = location.hash.slice(1);
+  const m = /^player-(\d+)$/.exec(h);
+  const p = m && SQUAD.find(x => x.number === +m[1]);
+  if (p) profile(p); else home(h === "about" ? "about" : null);
+}
+addEventListener("hashchange", route);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && location.hash.startsWith("#player-")) location.hash = ""; });
+route();
+}
+</script>
+</body>
+</html>
