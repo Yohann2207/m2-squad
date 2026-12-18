@@ -98,14 +98,49 @@ section.squad{padding:48px 0 72px}
 footer{background:var(--dark);color:#bbb;font-size:14px}
 footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-@media(max-width:700px){
-  nav{display:none}
-  .pro-hero .wrap{grid-template-columns:1fr;gap:0;padding-top:24px}
-  .pro-hero .photo{max-width:260px;order:2;margin-top:16px}
-  .pro-hero .txt{padding-bottom:0}
-  .pro-hero .num{font-size:80px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  .card .num{font-size:40px}.card h3{font-size:20px}
+/* tablet */
+@media(max-width:960px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols .box:last-child:nth-child(odd){grid-column:1/-1}
+  .pro-hero .wrap{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px}
+}
+/* phone */
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  header.top .wrap{height:54px;gap:12px}
+  nav{gap:16px;font-size:16px}
+  .hero .wrap{padding-top:36px;padding-bottom:40px}
+  .hero p{font-size:16px}
+  .hero .stats{gap:28px}.hero .stats b{font-size:36px}
+  .hero .big{font-size:200px;bottom:-30px}
+  section.squad{padding:36px 0 52px}
+  .head h2{font-size:34px}
+  .search{width:100%}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card .num{font-size:36px}.card h3{font-size:19px}
+  .card .info{padding:10px 10px 12px}.card .role{font-size:13px}
+  .card .over{font-size:16px;padding:10px}
+  .pro-hero .wrap{grid-template-columns:1fr;gap:0;padding-top:20px;text-align:center;justify-items:center}
+  .pro-hero .txt{padding-bottom:0;order:1;width:100%}
+  .pro-hero .photo{order:2;width:min(240px,70vw);margin-top:20px}
+  .pro-hero .backrow{text-align:left}
+  .pro-hero .num{font-size:72px}
+  .pro-hero .role{font-size:17px}
+  .pro-hero .bg{font-size:240px}
+  .pro-body{padding:28px 0 44px}
+  .facts,.cols{grid-template-columns:1fr}
+  .fact dd{font-size:21px}
+  .box{padding:16px 18px}.box h2{font-size:22px}
+  .essay h2{font-size:28px}
+  .pager{flex-direction:column}
+  .pager .btn{justify-content:center}
+  .pager .btn:nth-child(2){order:-1}
+  footer .wrap{flex-direction:column}
+}
+@media(max-width:340px){
+  .grid{grid-template-columns:1fr}
+  nav a[href="#about"]{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -165,7 +200,6 @@ function home(scrollTo) {
     <h1>M2 Info<br>First team</h1>
     <p>Meet the squad of the Master's in Computer Science at the University of Corsica, season 2026–2027. Click on a player to open their profile.</p>
     <div class="stats"><div><b>${n}</b><span>Players</span></div>
-      <div><b>${flags || "—"}</b><span>Nationalities</span></div>
       <div><b>2026–27</b><span>Season</span></div></div>
   </div></section>
   <section class="squad"><div class="wrap">
