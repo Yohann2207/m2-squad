@@ -5,7 +5,7 @@
 // Available fields:
 //   role, dob ("YYYY-MM-DD", the age is computed), birthplace, nationality,
 //   country (ISO 2-letter code: FR, IT, MA... -> flag), strengths, weaknesses,
-//   achievement, future, funfact, goat (true -> golden "GOAT" card),
+//   achievement, funfact, goat (true -> golden "GOAT" card),
 //   profile (written evaluation, 250+ words, paragraphs separated by a blank line)
 const PLAYERS = [
   { photo: "10", name: "Sourou Ahissou", role: "DFS" },
@@ -37,7 +37,7 @@ const PLAYERS = [
 
 const SQUAD = PLAYERS.map((p, i) => ({
   role: "", dob: "", birthplace: "", nationality: "", country: "",
-  strengths: "", weaknesses: "", achievement: "", future: "", funfact: "", profile: "",
+  strengths: "", weaknesses: "", achievement: "", funfact: "", profile: "",
   ...(typeof SHEET !== "undefined" && SHEET[p.name]),
   ...p,
   number: i + 1,

@@ -177,8 +177,8 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:s
   <span>English class project — squad page</span>
 </div></footer>
 
-<script src="js/sheet.js?v=7"></script>
-<script src="js/data.js?v=7"></script>
+<script src="js/sheet.js?v=8"></script>
+<script src="js/data.js?v=8"></script>
 <script>
 {
 const app = document.getElementById("app");
@@ -230,7 +230,7 @@ function home(scrollTo) {
   </div></section>
   <section id="about" class="squad" style="padding-top:0"><div class="wrap">
     <div class="head"><h2>About</h2></div>
-    <p style="max-width:70ch;margin:0">This page presents every member of the M2 Informatique class like the roster of a football club. Each profile gives the player's details, coding strengths and weaknesses, biggest achievement in coding, future plans and a fun fact.</p>
+    <p style="max-width:70ch;margin:0">This page presents every member of the M2 Informatique class like the roster of a football club. Each profile gives the player's details, coding strengths and weaknesses, biggest achievement in coding and a fun fact.</p>
   </div></section>`;
   const grid = document.getElementById("grid"), q = document.getElementById("q"), none = document.getElementById("none");
   const draw = () => {
@@ -276,8 +276,7 @@ function profile(p) {
       <div class="box"><h2>Coding strengths</h2><p>${val(p.strengths)}</p></div>
       <div class="box weak"><h2>Coding weaknesses</h2><p>${val(p.weaknesses)}</p></div>
       <div class="box"><h2>Biggest achievement</h2><p>${val(p.achievement)}</p></div>
-      <div class="box weak"><h2>Future plans</h2><p>${val(p.future)}</p></div>
-      <div class="box"><h2>Fun fact</h2><p>${val(p.funfact)}</p></div>
+      <div class="box weak"><h2>Fun fact</h2><p>${val(p.funfact)}</p></div>
     </div>
     ${essay ? `<article class="essay"><h2>Player profile</h2>${essay}</article>` : ""}
     <div class="pager">
