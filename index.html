@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A football-club style squad page for a Master's computer science class. Each classmate appears as a player card with a photo and shirt number; clicking a card opens a player profile with birth details, nationality flag, coding strengths and weaknesses, achievements and a fun fact. Looks like a professional club's first-team roster page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&family=Noto+Color+Emoji&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#f4f2ef,#111214);
@@ -86,7 +86,7 @@ section.squad{padding:48px 0 72px}
 .fact{background:var(--card);padding:16px 18px}
 .fact dt{font-size:13px;color:var(--mute);font-weight:600}
 .fact dd{margin:4px 0 0;font:700 24px/1.15 "Barlow Condensed"}
-.flag{font-size:26px;vertical-align:-3px;margin-right:6px}
+.flag{font-family:"Noto Color Emoji",sans-serif;font-style:normal;font-size:26px;vertical-align:-3px;margin-right:6px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;margin-top:28px}
 .box{background:var(--card);border-radius:6px;padding:20px 22px;border-left:6px solid var(--red)}
 .box h2{margin:0 0 6px;font-size:26px;text-transform:uppercase;line-height:1.1}
@@ -177,7 +177,8 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;justify-content:s
   <span>English class project — squad page</span>
 </div></footer>
 
-<script src="js/data.js?v=6"></script>
+<script src="js/sheet.js?v=7"></script>
+<script src="js/data.js?v=7"></script>
 <script>
 {
 const app = document.getElementById("app");
@@ -185,7 +186,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const GROUPS = [["Data Engineer", "Data Engineers"], ["DFS", "DFS"]];
 const pad = n => String(n).padStart(2, "0");
 const nameOf = p => p.name || `Player ${pad(p.number)}`;
-const val = v => v ? esc(v) : '<span class="todo">To be completed</span>';
+const val = v => v ? esc(v).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`) : '<span class="todo">To be completed</span>';
 const flag = cc => /^[A-Za-z]{2}$/.test(cc || "") ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0))) : "";
 
 function age(dob) {

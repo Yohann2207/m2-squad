@@ -1,5 +1,6 @@
 // Squad data — one entry per player, in alphabetical order (the shirt number follows this order).
-// To fill in a profile, add the fields to the player's entry, for example:
+// Data from the Google Sheet comes from js/sheet.js (run build_data.py). Fields written here win over it.
+// To fill in a profile by hand, add the fields to the player's entry, for example:
 //   { photo: "19", name: "Yohann Fabbri", role: "Data Engineer", dob: "2002-07-22", country: "FR", ... }
 // Available fields:
 //   role, dob ("YYYY-MM-DD", the age is computed), birthplace, nationality,
@@ -37,6 +38,7 @@ const PLAYERS = [
 const SQUAD = PLAYERS.map((p, i) => ({
   role: "", dob: "", birthplace: "", nationality: "", country: "",
   strengths: "", weaknesses: "", achievement: "", future: "", funfact: "", profile: "",
+  ...(typeof SHEET !== "undefined" && SHEET[p.name]),
   ...p,
   number: i + 1,
   photo: `photos/${p.photo}.png`
